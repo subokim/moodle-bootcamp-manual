@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 등록·접근 권한 | AI 부트캠프 Moodle 매뉴얼</title>
+  <meta name="description" content="Moodle 등록 방식(수동/자기 등록/코호트/게스트), 코호트/그룹, 접근 제한, 개인정보/동의와 운영 시나리오.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>AI 부트캠프 Moodle 매뉴얼<small>설계자·교사용 실무 가이드</small></span>
+      </a>
+      <div class="header-actions">
+        <button class="btn ghost no-print" type="button" onclick="window.print()">인쇄</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="layout">
+      <aside class="sidebar" aria-label="매뉴얼 목차">
+        <p class="sidebar-title">목차</p>
+        <nav class="sidenav">
+          <p class="group">시작</p>
+          <a href="index.html">이 매뉴얼의 사용법</a>
+          <a href="01-setup-admin.html">01 설치·사이트·역할</a>
+          <a href="02-course-design.html">02 코스 설계</a>
+          <a href="03-teacher-operations.html">03 교사·과정 관리자 운영</a>
+          <a href="04-enrollment-access.html" aria-current="page">04 등록·접근 권한</a>
+          <a href="05-assessment-certificates.html">05 평가·수료·수료증</a>
+          <a href="06-launch-checklist.html">06 출시 체크리스트</a>
+
+          <p class="group">참고</p>
+          <a href="https://docs.moodle.org/en/Enrolment_methods" target="_blank" rel="noopener">등록 방법 공식 문서</a>
+          <a href="https://docs.moodle.org/en/Enrolments" target="_blank" rel="noopener">등록/참가자 공식 문서</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="prose">
+          <nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">홈</a> / 04 등록·접근 권한</nav>
+
+          <h1>04. 등록·접근 권한</h1>
+          <p class="meta">대상: 관리자, 과정 관리자, 교사, 등록 운영 담당</p>
+
+          <p class="lead">부트캠프를 “누구에게, 어떤 방식으로, 어디까지” 열어 줄지 결정하는 페이지입니다. 등록 방식은 편의뿐 아니라 통제/개인정보/비용/수료 기록에 영향을 줍니다. 등록 후에는 역할/그룹/접근 제한을 함께 확인해야 합니다.</p>
+
+          <div class="callout note">
+            <div class="title">핵심 질문</div>
+            <p>① 공개 모집인가, 초대/선발인가? ② 누가 등록을 승인/관리하는가? ③ 수료증/성적/개인정보는 누구에게 보여 주는가? ④ 중도 포기/추가/정정은 어떻게 처리하는가?</p>
+          </div>
+
+          <h2>1. 등록 방법</h2>
+          <table>
+            <thead><tr><th>방법</th><th>적합</th><th>장점</th><th>주의</th></tr></thead>
+            <tbody>
+              <tr><td>수동 등록(Manual)</td><td>선발/소규모/통제된 코호트</td><td>정확한 관리, 개별 확인</td><td>인원이 많으면 수작업 부담. 대량 등록은 코호트/CSV 등 검토.</td></tr>
+              <tr><td>자기 등록 + 키(Self enrolment)</td><td>오픈/다수 모집, 초대 코드 배포</td><td>학습자가 직접 등록, 키 관리 가능</td><td>키 유출/공유 주의. 코호트/그룹 제한, 역할 확인.</td></tr>
+              <tr><td>코호트 동기화(Cohort sync)</td><td>조직/기관/대규모 배치</td><td>코호트 변경 시 자동 반영 가능</td><td>코호트/동기화 설정을 정확히. 관리자/매니저 권한.</td></tr>
+              <tr><td>게스트(Guest)</td><td>예고/미리보기/공개 자료</td><td>계정 없이 열람 가능(설정에 따라)</td><td>보통 참여 제한. 개인정보/민감 자료 노출 주의.</td></tr>
+              <tr><td>결제(Payment)</td><td>유료 과정(사이트에 결제 모듈 활성화 시)</td><td>수강료/등록 연결</td><td>결제/환불/영수증/개인정보/세무 정책 별도. 기본 제공 여부 확인.</td></tr>
+            </tbody>
+          </table>
+          <p>등록 방법 목록과 사용 가능 여부는 사이트 관리자/플러그인 설정에 따라 다릅니다. 코스에 여러 방법을 켜면 학습자가 선택할 수 있으므로, 목적에 맞게 필요한 방법만 켜는 것이 좋습니다.</p>
+
+          <h2>2. 부트캠프 방식별 선택 예시</h2>
+          <table>
+            <thead><tr><th>상황</th><th>권장 방식(예시)</th><th>운영 메모</th></tr></thead>
+            <tbody>
+              <tr><td>선발된 20~30명 코호트</td><td>수동 등록 또는 코호트 동기화</td><td>등록 전 확인/승인, 명단 관리.</td></tr>
+              <tr><td>공개 오픈 강좌(많은 인원)</td><td>자기 등록 + 키/코호트 제한</td><td>키 배포/회수, 스팸/남용 대비, 대기 목록 필요 여부 확인.</td></tr>
+              <tr><td>기업/기관 교육</td><td>코호트 동기화 + 수동 보정</td><td>HR/인사 명단과 연동, 퇴사/이동 시 처리.</td></tr>
+              <tr><td>자료 미리보기/홍보</td><td>게스트(열람 제한)</td><td>로그인 없이 볼 범위만. 개인정보/과제/성적 없음.</td></tr>
+              <tr><td>유료 부트캠프</td><td>결제/수동/코호트(정책에 따라)</td><td>결제 완료 후 등록, 환불/중도 처리 절차.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout warn">
+            <div class="title">대기 목록은 기본 기능이 아닐 수 있음</div>
+            <p>Moodle 코어에 대기 목록이 항상 기본 제공되는 것은 아닙니다. 필요하면 플러그인/외부 등록 절차(수동 명단/스프레드시트)를 설계하고, “대기 → 등록 승인” 흐름과 알림을 정하세요.</p>
+          </div>
+
+          <h2>3. 코호트/그룹</h2>
+          <h3>3.1 코호트(Cohort)</h3>
+          <ul>
+            <li>코호트는 사이트/카테고리 단위의 사용자 묶음입니다. 조직/기수/과정 단위로 만들 수 있습니다.</li>
+            <li>코호트 동기화로 코스에 일괄 등록/반영할 수 있습니다. 보통 관리자/매니저가 사용합니다.</li>
+            <li>코호트에서 제거/변경 시 코스 등록이 어떻게 되는지(자동 해제/유지 등) 설정을 확인합니다.</li>
+            <li>코호트는 “등록 관리용 묶음”이고, 그룹(Group)은 “활동/제출/접근 관리용 묶음”인 경우가 많습니다.</li>
+          </ul>
+
+          <h3>3.2 그룹/그룹화(Group/Grouping)</h3>
+          <ul>
+            <li>그룹: 팀/분반/활동별 그룹. 그룹 제출, 그룹별 자료/접근 제한, 동료 평가에 활용.</li>
+            <li>그룹화: 여러 그룹을 묶어서 전체/부분 접근을 제어.</li>
+            <li>그룹/그룹화는 접근 제한과 조합할 수 있지만, 중첩/우선순위가 헷갈리면 일부 학습자가 보이지 않을 수 있음.</li>
+            <li>팀 프로젝트는 역할/기여/팀 제출/개인 평가를 분리해 설계합니다.</li>
+          </ul>
+
+          <h2>4. 접근 제한(Restrict access)</h2>
+          <p>활동/자료/코스 설정의 접근 제한으로 “누가 언제 무엇을 볼 수 있는지”를 조정할 수 있습니다. 예:</p>
+          <table>
+            <thead><tr><th>상황</th><th>제한 예시</th><th>확인</th></tr></thead>
+            <tbody>
+              <tr><td>주차별 공개</td><td>1주차 자료는 시작 후 공개, 2주차는 이후</td><td>시간대/학습자 시간/날짜 경계</td></tr>
+              <tr><td>선행 학습</td><td>퀴즈 통과 후 다음 자료/과제 공개</td><td>완료/성적 조건과 중첩</td></tr>
+              <tr><td>팀 작업</td><td>특정 그룹만 제출/열람</td><td>그룹/그룹화/회원 변동</td></tr>
+              <tr><td>수료증/최종 자료</td><td>완료 조건 충족 후 공개</td><td>완료 조건/성적/수동 완료</td></tr>
+              <tr><td>내부 자료</td><td>특정 역할/그룹만</td><td>역할/권한/개인정보</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li>제한은 중첩될 수 있고, 조건을 여러 개 걸면 “모두/일부” 의미가 혼동될 수 있음. 설정 화면에서 AND/OR/조건을 확인.</li>
+            <li>제한은 “보이지 않음”과 “접근 불가/오류”가 다르게 보일 수 있음. 테스트 계정으로 확인.</li>
+            <li>제한 해제/변경 후 캐시/렌더링 문제가 생길 수 있음. 필요하면 캐시 갱신/재확인.</li>
+            <li>교사/관리자 화면과 수강생 화면이 다를 수 있음. 반드시 수강생/테스트 계정으로 확인.</li>
+          </ul>
+
+          <h2>5. 역할과 등록의 연결</h2>
+          <ul>
+            <li>등록 시 역할을 부여합니다. 보통 Student, 교사 운영이면 Teacher/Non-editing teacher.</li>
+            <li>자기 등록에서 역할/그룹을 특정할 수 있는 설정이 있을 수 있음. 잘못된 역할이 배정되지 않게 테스트.</li>
+            <li>수강생에게 편집/관리자/교사 권한을 주지 않습니다. 필요한 예외(override)는 최소화하고 기록을 남깁니다.</li>
+            <li>역할 변경은 권한/완료/성적/수료증 표시에 영향을 줄 수 있음. 변경 후 확인.</li>
+            <li>퇴사/이동/과정 종료 시 등록/권한/데이터 접근 범위를 정리합니다.</li>
+          </ul>
+
+          <h2>6. 개인정보/동의/보관</h2>
+          <ul>
+            <li>필요한 최소 정보만 수집합니다(이름, 이메일, 학번/사번 등 목적에 필요한 항목).</li>
+            <li>수집 목적/보관 기간/열람 범위/삭제/제3자 제공(호스팅/플러그인/메일/수료증)을 안내/동의받습니다.</li>
+            <li>민감정보/고유식별정보 등은 별도 요구사항/법적 근거가 있을 수 있음. 기관/법률 검토를 따르세요.</li>
+            <li>수료증/공개 포트폴리오에 이름/사진/결과물을 쓸 경우 별도 동의/범위.</li>
+            <li>보관 기간 후 삭제/익명화 절차를 정합니다. 백업/로그/플러그인 데이터도 고려.</li>
+            <li>개인정보 보호법(국내)과 적용 가능한 해외 규정(예: GDPR)은 기관/법률 자문이 필요합니다. 이 문서는 법률 자문이 아닙니다.</li>
+          </ul>
+
+          <div class="callout danger">
+            <div class="title">게스트/공개 범위 주의</div>
+            <p>게스트 열람은 편리하지만, 과제/성적/개인정보/내부 자료가 있는 코스에는 적합하지 않을 수 있습니다. “누구나 볼 수 있는 것”과 “등록자만 볼 수 있는 것”을 코스/활동 수준에서 분리하세요.</p>
+          </div>
+
+          <h2>7. 운영 시나리오</h2>
+          <table>
+            <thead><tr><th>상황</th><th>처리 예시</th><th>메모</th></tr></thead>
+            <tbody>
+              <tr><td>사전 등록/선발</td><td>명단 확인 → 계정/코호트 → 등록 → 환영 공지</td><td>중복/오류/퇴사자 확인.</td></tr>
+              <tr><td>추가 모집</td><td>키/코호트/수동 등록 → 역할/그룹 확인</td><td>키 배포/회수, 대기 목록.</td></tr>
+              <tr><td>중도 포기</td><td>등록 해제/접근 제한/데이터 처리</td><td>수료/성적/백업/개인정보 정책.</td></tr>
+              <tr><td>재수강/새 회차</td><td>템플릿 코스/코호트/등록</td><td>이전 데이터/성적/완료 복사 여부 확인.</td></tr>
+              <tr><td>노쇼/미참여</td><td>리마인더/지원/참여 기준 확인</td><td>접속 로그는 완전한 학습 증거가 아님.</td></tr>
+            </tbody>
+          </table>
+
+          <h2>8. 등록/접근 체크리스트</h2>
+          <ul class="checklist">
+            <li>등록 방식/키/코호트/게스트 범위를 목적에 맞게 선택했다.</li>
+            <li>등록 시 역할이 올바르다(수강생/교사/보조).</li>
+            <li>수강생이 필요한 자료를 보고, 불필요한 자료는 볼 수 없다.</li>
+            <li>접근 제한/그룹/그룹화를 테스트 계정으로 확인했다.</li>
+            <li>개인정보/동의/보관/삭제 절차가 문서화되어 있다.</li>
+            <li>중도 포기/추가/재수강/수료증 처리 절차가 있다.</li>
+            <li>메일/알림/등록 확인 메시지가 실제로 도착한다.</li>
+          </ul>
+
+          <h2>문제 해결 빠른 확인</h2>
+          <table>
+            <thead><tr><th>증상</th><th>확인할 것</th></tr></thead>
+            <tbody>
+              <tr><td>수강생이 코스에 못 들어감</td><td>등록/키/코호트/코스 공개/역할/로그인 상태</td></tr>
+              <tr><td>자료가 안 보임</td><td>접근 제한/날짜/완료/성적/그룹/캐시</td></tr>
+              <tr><td>교사만 보이고 수강생은 안 보임</td><td>역할/등록/코스 공개/그룹 제한</td></tr>
+              <tr><td>등록했는데 역할이 이상함</td><td>자기 등록 역할/그룹/코호트 설정</td></tr>
+              <tr><td>수료증/완료가 안 됨</td><td>완료 조건/성적/크론/수동 완료/플러그인</td></tr>
+            </tbody>
+          </table>
+
+          <h2>다음 단계</h2>
+          <ul>
+            <li>평가/수료/수료증은 <a href="05-assessment-certificates.html">05 평가·수료·수료증</a>에서 이어갑니다.</li>
+            <li>교사/코스 운영은 <a href="03-teacher-operations.html">03 교사·과정 관리자 운영</a>을 참고하세요.</li>
+            <li>출시 전 전체 점검은 <a href="06-launch-checklist.html">06 출시 체크리스트</a>에서 합니다.</li>
+          </ul>
+
+          <div class="callout note">
+            <div class="title">공식 문서</div>
+            <p>등록 방법: <a href="https://docs.moodle.org/en/Enrolment_methods" target="_blank" rel="noopener">Enrolment methods</a>. 등록/참가자: <a href="https://docs.moodle.org/en/Enrolments" target="_blank" rel="noopener">Enrolments</a>. 역할/권한: <a href="https://docs.moodle.org/en/Roles_and_permissions" target="_blank" rel="noopener">Roles and permissions</a>.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>04. 등록·접근 권한</strong><br>등록/권한/개인정보 정책은 기관/법률/호스팅 요구에 따라 달라질 수 있습니다. 실제 적용 전 테스트와 검토를 권장합니다.</div>
+      <div class="footer-links">
+        <a href="03-teacher-operations.html">03 교사/운영</a>
+        <a href="05-assessment-certificates.html">05 평가/수료증</a>
+        <a href="06-launch-checklist.html">06 체크리스트</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

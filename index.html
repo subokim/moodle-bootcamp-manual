@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 부트캠프 Moodle 운영 매뉴얼</title>
+  <meta name="description" content="Moodle로 AI 부트캠프를 만들고 운영하는 설계자·교사용 실무 매뉴얼입니다.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>AI 부트캠프 Moodle 매뉴얼<small>설계자·교사용 실무 가이드</small></span>
+      </a>
+      <div class="header-actions">
+        <button class="btn ghost no-print" type="button" onclick="window.print()">인쇄</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="layout">
+      <aside class="sidebar" aria-label="매뉴얼 목차">
+        <p class="sidebar-title">목차</p>
+        <nav class="sidenav">
+          <p class="group">시작</p>
+          <a href="index.html" aria-current="page">이 매뉴얼의 사용법</a>
+          <a href="01-setup-admin.html">01 설치·사이트·역할</a>
+          <a href="02-course-design.html">02 코스 설계</a>
+          <a href="03-teacher-operations.html">03 교사·과정 관리자 운영</a>
+          <a href="04-enrollment-access.html">04 등록·접근 권한</a>
+          <a href="05-assessment-certificates.html">05 평가·수료·수료증</a>
+          <a href="06-launch-checklist.html">06 출시 체크리스트</a>
+
+          <p class="group">참고</p>
+          <a href="https://docs.moodle.org/en/Roles_and_permissions" target="_blank" rel="noopener">Moodle 역할·권한 공식 문서</a>
+          <a href="https://docs.moodle.org/en/Enrolment_methods" target="_blank" rel="noopener">등록 방법 공식 문서</a>
+          <a href="https://docs.moodle.org/en/Course_completion_settings" target="_blank" rel="noopener">코스 완료 설정 공식 문서</a>
+          <a href="https://docs.moodle.org/en/Add/edit_certificate_module" target="_blank" rel="noopener">인증서 모듈 공식 문서</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section class="hero">
+          <div class="hero-card">
+            <p class="eyebrow">Moodle · AI 부트캠프</p>
+            <h1>Moodle로 AI 부트캠프 만들기</h1>
+            <p class="lead">설치와 역할 확인에서 시작해, 코스 설계·등록·평가·수료증·출시 체크리스트까지 한 번에 따라가는 실무 매뉴얼입니다. 설계자와 교사의 역할을 구분하고, 실제 운영에서 확인할 지점을 중심으로 구성했습니다.</p>
+            <div class="hero-actions">
+              <a class="btn primary" href="02-course-design.html">코스 설계부터 보기</a>
+              <a class="btn ghost" href="01-setup-admin.html">관리자 설정부터 보기</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="prose">
+          <nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">홈</a> / 사용법</nav>
+
+          <h2>이 매뉴얼을 쓰는 방법</h2>
+          <p class="lead">Moodle은 학습 코스를 만들고, 수강생을 등록하고, 활동과 평가를 관리하고, 수료 여부를 추적하는 학습관리시스템(LMS)입니다. 이 매뉴얼은 AI 부트캠프를 Moodle로 운영하려는 <strong>사이트 관리자</strong>, <strong>과정 관리자/설계자</strong>, <strong>교사</strong>를 위한 실무 안내입니다.</p>
+
+          <div class="callout note">
+            <div class="title">이 매뉴얼의 전제</div>
+            <p>질문에 대한 답을 아직 받지 못해, 다음과 같은 <strong>기본안</strong>으로 작성했습니다. 실제 계획이 다르면 해당 부분만 바꾸면 됩니다.</p>
+            <ul>
+              <li>대상: 입문자 20~30명</li>
+              <li>기간: 6주, 자기주도 학습 + 주 1회 라이브</li>
+              <li>역할: 사이트 관리자 1명 + 교사 N명</li>
+              <li>등록: 수동 등록(코호트 사용 가능)</li>
+              <li>평가/수료: 퀴즈와 과제, 수료 기준 설정</li>
+              <li>수료증: 발급 가능(플러그인/호스팅에 따라 다름)</li>
+              <li>범위: 설치·사이트 설정은 요약, 코스 설계·운영은 상세</li>
+            </ul>
+          </div>
+
+          <h2>이 매뉴얼에서 다루는 것</h2>
+          <div class="grid">
+            <div class="card">
+              <h3>설치와 사이트 기본 설정</h3>
+              <p>호스팅/요구 사항, 초기 관리자 계정, 언어·시간·테마, 백업·업데이트·보안의 기본 흐름.</p>
+            </div>
+            <div class="card">
+              <h3>역할과 권한</h3>
+              <p>사이트 관리자, 관리자(Manager), 코스 생성기, 교사, 비편집 교사, 수강생의 차이. ‘코스 관리자’를 어떻게 만들지 판단.</p>
+            </div>
+            <div class="card">
+              <h3>AI 부트캠프 코스 설계</h3>
+              <p>6주 구조, 섹션/활동 선택, 실습과 프로젝트, AI 활용 정책, 접근성/모바일 고려.</p>
+            </div>
+            <div class="card">
+              <h3>교사·운영 실무</h3>
+              <p>코스 설정, 콘텐츠 재사용, 참가자/그룹 관리, 성적부, 진도/완료 추적, 소통.</p>
+            </div>
+            <div class="card">
+              <h3>등록과 접근 권한</h3>
+              <p>수동 등록, 자기 등록+키, 코호트 동기화, 게스트, 접근 제한, 개인정보/동의.</p>
+            </div>
+            <div class="card">
+              <h3>평가·수료·수료증</h3>
+              <p>퀴즈/과제/루브릭, 성적부, 코스 완료 조건, 수료증 발급과 검증, 파일럿 테스트.</p>
+            </div>
+            <div class="card">
+              <h3>출시 체크리스트</h3>
+              <p>출시 전 점검, 흔한 문제, 운영 리듬, 파일럿 후 개선.</p>
+            </div>
+            <div class="card">
+              <h3>공식 문서 연결</h3>
+              <p>MoodleDocs의 일반 안내와 이 매뉴얼의 차이를 확인할 수 있는 링크.</p>
+            </div>
+          </div>
+
+          <h2>추천 순서</h2>
+          <ol>
+            <li><strong>Moodle 버전과 설치 방식을 확인합니다.</strong> 메뉴와 설정이 버전마다 다를 수 있습니다.</li>
+            <li><strong>역할을 정합니다.</strong> 사이트 관리자, 교사, 과정 관리자(코스 관리자)가 각각 무엇을 할 수 있는지 정합니다.</li>
+            <li><strong>카테고리와 코스를 만듭니다.</strong> 부트캠프 단위와 회차/주 단위 구조를 정합니다.</li>
+            <li><strong>한 주씩 먼저 만들어 봅니다.</strong> 전체 코스를 한 번에 만들기보다 1주차 + 평가/수료 조건을 파일럿합니다.</li>
+            <li><strong>테스트 수강생으로 끝까지 해봅니다.</strong> 등록, 자료, 퀴즈/과제, 성적, 완료, 수료증까지 확인합니다.</li>
+            <li><strong>파일럿 후 공개합니다.</strong> 소규모 학습자 반응을 보고 수정한 뒤 확대합니다.</li>
+          </ol>
+
+          <h2>먼저 결정할 것</h2>
+          <p>아래 항목은 Moodle 설정 이전에 교육과정 설계의 결정입니다. 이 매뉴얼은 기본안을 전제로 하지만, 실제 운영 전에 팀과 합의하세요.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>항목</th><th>기본안</th><th>왜 중요한가</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>대상과 수준</td><td>입문자 20~30명</td><td>사전 지식, 지원 방식, 코스 난이도에 영향</td></tr>
+                <tr><td>기간과 주당 학습량</td><td>6주, 자기주도 + 주 1회 라이브</td><td>섹션 수, 마감일, 라이브 운영 부담</td></tr>
+                <tr><td>진행 방식</td><td>자기주도 + 코호트</td><td>동기/비동기 활동, 그룹/코호트 설계</td></tr>
+                <tr><td>역할</td><td>관리자 1 + 교사 N</td><td>편집/채점/참가자 관리 권한 범위</td></tr>
+                <tr><td>등록 방식</td><td>수동 등록(코호트 가능)</td><td>통제된 모집인지, 자체 가입인지</td></tr>
+                <tr><td>평가/수료 기준</td><td>퀴즈/과제 + 수료 기준</td><td>성적부, 완료 조건, 수료증 요건</td></tr>
+                <tr><td>수료증</td><td>발급(플러그인 필요 가능)</td><td>플러그인 설치, 템플릿, 이메일/검증</td></tr>
+                <tr><td>접근성/모바일</td><td>큰 글씨, 자막, 대체 텍스트, 모바일 확인</td><td>다양한 학습 환경/기기 지원</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout warn">
+            <div class="title">주의: Moodle은 만능 자동화가 아닙니다</div>
+            <p>Moodle은 코스/활동/평가/등록/완료 기록을 관리하는 도구입니다. 학습 설계, 평가 기준, 개인정보 동의, 접근성, 기관 정책은 별도로 결정해야 합니다. 특히 수료증과 성적 표시는 기관 규정과 실제 테스트 결과를 확인하세요.</p>
+          </div>
+
+          <h2>문서 지도</h2>
+          <div class="grid">
+            <div class="card">
+              <h3>01. 설치·사이트·역할</h3>
+              <p>설치 전 확인, 초기 설정, 역할/권한, 카테고리/코스 생성의 큰 그림.</p>
+              <p><a href="01-setup-admin.html">01 페이지 열기 →</a></p>
+            </div>
+            <div class="card">
+              <h3>02. 코스 설계</h3>
+              <p>AI 부트캠프의 6주 구조, 섹션/활동, 실습/프로젝트, AI 정책, 접근성.</p>
+              <p><a href="02-course-design.html">02 페이지 열기 →</a></p>
+            </div>
+            <div class="card">
+              <h3>03. 교사·과정 관리자 운영</h3>
+              <p>코스 설정, 콘텐츠 재사용, 참가자/그룹, 성적부, 완료 추적, 소통.</p>
+              <p><a href="03-teacher-operations.html">03 페이지 열기 →</a></p>
+            </div>
+            <div class="card">
+              <h3>04. 등록·접근 권한</h3>
+              <p>등록 방식 선택, 코호트/그룹, 접근 제한, 개인정보/동의.</p>
+              <p><a href="04-enrollment-access.html">04 페이지 열기 →</a></p>
+            </div>
+            <div class="card">
+              <h3>05. 평가·수료·수료증</h3>
+              <p>퀴즈/과제/루브릭, 성적부, 완료 조건, 수료증 발급과 검증.</p>
+              <p><a href="05-assessment-certificates.html">05 페이지 열기 →</a></p>
+            </div>
+            <div class="card">
+              <h3>06. 출시 체크리스트</h3>
+              <p>출시 전 점검, 흔한 문제, 운영 리듬, 파일럿 후 개선.</p>
+              <p><a href="06-launch-checklist.html">06 페이지 열기 →</a></p>
+            </div>
+          </div>
+
+          <h2>공식 문서와 버전</h2>
+          <p>이 문서는 MoodleDocs의 일반 안내를 바탕으로 작성했습니다. Moodle 5.x 문서를 참고했고, 4.x와 메뉴/기능 차이가 있을 수 있습니다. 실제 사이트의 버전과 플러그인 목록을 먼저 확인하세요.</p>
+          <ul>
+            <li><a href="https://docs.moodle.org/en/Roles_and_permissions" target="_blank" rel="noopener">Roles and permissions</a></li>
+            <li><a href="https://docs.moodle.org/en/Standard_roles" target="_blank" rel="noopener">Standard roles</a></li>
+            <li><a href="https://docs.moodle.org/en/Enrolment_methods" target="_blank" rel="noopener">Enrolment methods</a></li>
+            <li><a href="https://docs.moodle.org/en/Course_completion_settings" target="_blank" rel="noopener">Course completion settings</a></li>
+            <li><a href="https://docs.moodle.org/en/Add/edit_certificate_module" target="_blank" rel="noopener">Add/edit certificate module</a></li>
+            <li><a href="https://docs.moodle.org/en/Creating_a_course" target="_blank" rel="noopener">Creating a course / course homepage</a></li>
+          </ul>
+
+          <h2>다음 단계</h2>
+          <ul>
+            <li>Moodle 버전/호스팅/플러그인 목록을 확인합니다.</li>
+            <li>위 기본안과 실제 계획을 비교하고, 필요한 부분만 수정합니다.</li>
+            <li>01에서 역할과 사이트 설정을 확인하고, 02에서 1주차를 파일럿합니다.</li>
+            <li>테스트 수강생으로 등록→활동→평가→성적→완료→수료증까지 한 번 완주합니다.</li>
+            <li>06 체크리스트로 출시 전 점검을 마친 뒤 소규모 파일럿으로 시작합니다.</li>
+          </ul>
+
+          <div class="callout note">
+            <div class="title">이 문서에 대해</div>
+            <p>이 매뉴얼은 일반적인 Moodle 구성 안내입니다. 실제 운영 전에는 기관 정책, 개인정보/저작권/접근성 요구사항, 호스팅/플러그인의 지원 범위를 확인하세요. 화면과 메뉴 이름은 Moodle 버전, 테마, 언어, 설치된 플러그인에 따라 다를 수 있습니다.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>AI 부트캠프 Moodle 운영 매뉴얼</strong><br>
+        Moodle 4.x/5.x 공통 흐름 기준. 실제 사이트는 버전/호스팅/플러그인에 따라 다를 수 있습니다.
+      </div>
+      <div class="footer-links">
+        <a href="01-setup-admin.html">01 설치/역할</a>
+        <a href="02-course-design.html">02 코스 설계</a>
+        <a href="05-assessment-certificates.html">05 평가/수료증</a>
+        <a href="https://docs.moodle.org/en/" target="_blank" rel="noopener">MoodleDocs</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
